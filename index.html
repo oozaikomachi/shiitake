@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【仮】大分椎茸アプリ - 椎茸で繋がる、美味しい暮らし</title>
+    <meta name="description" content="大分県産椎茸のアプリ。1000種以上のレシピ、生産者紹介、オンラインショップ、ポイントプログラム、AR育成体験を提供。">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span class="logo-text">大分椎茸</span>
+                </div>
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#home" class="nav-link active">ホーム</a></li>
+                        <li><a href="#recipes" class="nav-link">レシピ</a></li>
+                        <li><a href="#shop" class="nav-link">ショップ</a></li>
+                        <li><a href="#producers" class="nav-link">生産者</a></li>
+                        <li><a href="#nutrition" class="nav-link">栄養情報</a></li>
+                        <li><a href="#ar-experience" class="nav-link">AR体験</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button class="icon-btn" id="pointsBtn">
+                        <i class="fas fa-gift"></i>
+                        <span class="points-badge" id="userPointsBadge">0</span>
+                    </button>
+                    <button class="icon-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- モバイルメニュー -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-btn" id="closeMobileMenu">
+            <i class="fas fa-times"></i>
+        </button>
+        <nav>
+            <ul>
+                <li><a href="#home" class="mobile-nav-link">ホーム</a></li>
+                <li><a href="#recipes" class="mobile-nav-link">レシピ</a></li>
+                <li><a href="#shop" class="mobile-nav-link">ショップ</a></li>
+                <li><a href="#producers" class="mobile-nav-link">生産者</a></li>
+                <li><a href="#nutrition" class="mobile-nav-link">栄養情報</a></li>
+                <li><a href="#ar-experience" class="mobile-nav-link">AR体験</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- ヒーローセクション -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">大分の恵み、<br>椎茸で繋がる美味しい暮らし</h1>
+            <p class="hero-subtitle">伝統の原木栽培から生まれる、香り高い大分椎茸。<br>1000種以上のレシピと、生産者の想いをお届けします。</p>
+            <div class="hero-buttons">
+                <a href="#recipes" class="btn btn-primary">レシピを探す</a>
+                <a href="#shop" class="btn btn-secondary">今すぐ購入</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">レシピ</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">生産者</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100年</div>
+                <div class="stat-label">伝統</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- レシピセクション -->
+    <section id="recipes" class="recipes-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">椎茸レシピデータベース</h2>
+                <p class="section-subtitle">カテゴリー別、難易度別、調理時間別で検索できる充実のレシピ集</p>
+            </div>
+
+            <!-- レシピフィルター -->
+            <div class="recipe-filters">
+                <div class="filter-group">
+                    <label>カテゴリー</label>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">すべて</option>
+                        <option value="和食">和食</option>
+                        <option value="洋食">洋食</option>
+                        <option value="中華">中華</option>
+                        <option value="スープ">スープ</option>
+                        <option value="サラダ">サラダ</option>
+                        <option value="おつまみ">おつまみ</option>
+                        <option value="お弁当">お弁当</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>難易度</label>
+                    <select id="difficultyFilter" class="filter-select">
+                        <option value="">すべて</option>
+                        <option value="簡単">簡単</option>
+                        <option value="普通">普通</option>
+                        <option value="難しい">難しい</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>調理時間</label>
+                    <select id="timeFilter" class="filter-select">
+                        <option value="">すべて</option>
+                        <option value="15">15分以内</option>
+                        <option value="30">30分以内</option>
+                        <option value="60">60分以内</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <input type="text" id="searchInput" class="search-input" placeholder="レシピを検索...">
+                </div>
+            </div>
+
+            <!-- レシピグリッド -->
+            <div class="recipe-grid" id="recipeGrid">
+                <!-- レシピカードはJavaScriptで動的に生成 -->
+            </div>
+
+            <div class="recipe-loading" id="recipeLoading">
+                <i class="fas fa-spinner fa-spin"></i> レシピを読み込み中...
+            </div>
+        </div>
+    </section>
+
+    <!-- ショップセクション -->
+    <section id="shop" class="shop-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">オンラインショップ</h2>
+                <p class="section-subtitle">大分県産の厳選椎茸を産地直送でお届け</p>
+            </div>
+
+            <div class="product-categories">
+                <button class="category-btn active" data-category="">すべて</button>
+                <button class="category-btn" data-category="生椎茸">生椎茸</button>
+                <button class="category-btn" data-category="乾燥椎茸">乾燥椎茸</button>
+                <button class="category-btn" data-category="加工品">加工品</button>
+                <button class="category-btn" data-category="ギフトセット">ギフトセット</button>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- 商品カードはJavaScriptで動的に生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 生産者セクション -->
+    <section id="producers" class="producers-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">生産者紹介</h2>
+                <p class="section-subtitle">大分の自然と共に、椎茸を育てる人々のストーリー</p>
+            </div>
+
+            <div class="producers-grid" id="producersGrid">
+                <!-- 生産者カードはJavaScriptで動的に生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 栄養情報セクション -->
+    <section id="nutrition" class="nutrition-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">椎茸の栄養・健康情報</h2>
+                <p class="section-subtitle">ビタミンD、食物繊維など、健康を支える栄養の宝庫</p>
+            </div>
+
+            <div class="nutrition-grid">
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>ビタミンD</h3>
+                    <p class="nutrition-amount">100gあたり約12.7μg</p>
+                    <p class="nutrition-desc">骨の健康維持に必要不可欠。カルシウムの吸収を促進し、骨粗しょう症の予防に効果的です。</p>
+                </div>
+
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>食物繊維</h3>
+                    <p class="nutrition-amount">100gあたり約4.2g</p>
+                    <p class="nutrition-desc">腸内環境を整え、便秘解消や生活習慣病の予防に役立ちます。満腹感も得やすくダイエットにも。</p>
+                </div>
+
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>β-グルカン</h3>
+                    <p class="nutrition-amount">免疫力向上成分</p>
+                    <p class="nutrition-desc">免疫機能を高め、風邪やインフルエンザの予防に。抗腫瘍作用も報告されています。</p>
+                </div>
+
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                    <h3>ビタミンB群</h3>
+                    <p class="nutrition-amount">エネルギー代謝をサポート</p>
+                    <p class="nutrition-desc">疲労回復や肌の健康維持に。B1、B2、ナイアシンなどが豊富に含まれています。</p>
+                </div>
+
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                    <h3>低カロリー</h3>
+                    <p class="nutrition-amount">100gあたり約18kcal</p>
+                    <p class="nutrition-desc">非常に低カロリーで、ダイエット中の方にも最適。満足感がありながらヘルシー。</p>
+                </div>
+
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>エリタデニン</h3>
+                    <p class="nutrition-amount">コレステロール低下</p>
+                    <p class="nutrition-desc">血中コレステロールを下げる作用があり、動脈硬化や心疾患の予防に効果的です。</p>
+                </div>
+            </div>
+
+            <div class="nutrition-tips">
+                <h3><i class="fas fa-lightbulb"></i> 栄養を最大限に摂るコツ</h3>
+                <div class="tips-grid">
+                    <div class="tip-item">
+                        <strong>日光に当てる</strong>
+                        <p>調理前に30分ほど日光に当てるとビタミンDが増加します。</p>
+                    </div>
+                    <div class="tip-item">
+                        <strong>石づきも活用</strong>
+                        <p>石づきにも栄養が豊富。細かく刻んで出汁に使いましょう。</p>
+                    </div>
+                    <div class="tip-item">
+                        <strong>油と一緒に</strong>
+                        <p>ビタミンDは脂溶性。油と一緒に調理すると吸収率アップ。</p>
+                    </div>
+                    <div class="tip-item">
+                        <strong>戻し汁を活用</strong>
+                        <p>乾燥椎茸の戻し汁には旨味と栄養が凝縮されています。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AR体験セクション -->
+    <section id="ar-experience" class="ar-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">AR椎茸育成体験</h2>
+                <p class="section-subtitle">椎茸の成長過程をインタラクティブに体験しよう</p>
+            </div>
+
+            <div class="ar-container">
+                <div class="ar-stage" id="arStage">
+                    <div class="growth-visualization">
+                        <div class="growth-stage" id="growthStage0">
+                            <div class="stage-image stage-0">🌰</div>
+                            <p>種菌接種</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ar-controls">
+                    <div class="ar-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <p class="progress-text" id="progressText">成長段階: 0 / 5</p>
+                    </div>
+
+                    <div class="ar-buttons">
+                        <button class="btn btn-primary" id="waterBtn">
+                            <i class="fas fa-tint"></i> 水やり
+                        </button>
+                        <button class="btn btn-primary" id="timelapseBtn">
+                            <i class="fas fa-forward"></i> 時間経過
+                        </button>
+                        <button class="btn btn-secondary" id="resetBtn">
+                            <i class="fas fa-redo"></i> リセット
+                        </button>
+                    </div>
+
+                    <div class="ar-info">
+                        <h4>現在の状態</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">湿度:</span>
+                                <span class="info-value" id="humidityValue">0%</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">温度:</span>
+                                <span class="info-value" id="temperatureValue">0°C</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">成長日数:</span>
+                                <span class="info-value" id="daysValue">0日</span>
+                            </div>
+                        </div>
+                        <p class="stage-description" id="stageDescription">種菌を原木に接種しました。これから椎茸が育っていきます。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ar-education">
+                <h3>椎茸栽培について学ぼう</h3>
+                <div class="education-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker">1</div>
+                        <div class="timeline-content">
+                            <h4>原木準備（11月〜2月）</h4>
+                            <p>クヌギやコナラなどの広葉樹を伐採し、適切な長さに切ります。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">2</div>
+                        <div class="timeline-content">
+                            <h4>種菌接種（2月〜4月）</h4>
+                            <p>原木にドリルで穴を開け、椎茸の種菌を植え付けます。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">3</div>
+                        <div class="timeline-content">
+                            <h4>伏せ込み（4月〜10月）</h4>
+                            <p>適度な湿度と温度を保ちながら、菌糸を原木全体に広げます。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">4</div>
+                        <div class="timeline-content">
+                            <h4>本伏せ（翌年春）</h4>
+                            <p>原木を立て掛け、椎茸が発生しやすい環境を整えます。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">5</div>
+                        <div class="timeline-content">
+                            <h4>発生・収穫（秋〜春）</h4>
+                            <p>気温の変化や雨で椎茸が発生。最適なタイミングで収穫します。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ポイントプログラムモーダル -->
+    <div class="modal" id="pointsModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closePointsModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>ポイントプログラム</h2>
+            
+            <div class="points-summary">
+                <div class="points-balance">
+                    <div class="points-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="points-info">
+                        <p class="points-label">現在のポイント</p>
+                        <p class="points-amount" id="currentPoints">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="points-earn">
+                <h3>ポイントを獲得しよう</h3>
+                <div class="earn-methods">
+                    <div class="earn-item">
+                        <i class="fas fa-shopping-bag"></i>
+                        <div>
+                            <strong>商品購入</strong>
+                            <p>100円につき5ポイント</p>
+                        </div>
+                    </div>
+                    <div class="earn-item">
+                        <i class="fas fa-utensils"></i>
+                        <div>
+                            <strong>レシピ投稿</strong>
+                            <p>1投稿につき50ポイント</p>
+                        </div>
+                    </div>
+                    <div class="earn-item">
+                        <i class="fas fa-star"></i>
+                        <div>
+                            <strong>レビュー投稿</strong>
+                            <p>1投稿につき20ポイント</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="points-history">
+                <h3>ポイント履歴</h3>
+                <div class="history-list" id="pointsHistory">
+                    <p class="empty-message">ポイント履歴がありません</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- カートモーダル -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeCartModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>ショッピングカート</h2>
+            
+            <div class="cart-items" id="cartItems">
+                <p class="empty-message">カートに商品がありません</p>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>小計:</span>
+                    <span id="cartSubtotal">¥0</span>
+                </div>
+                <div class="summary-row">
+                    <span>使用ポイント:</span>
+                    <div class="points-input-group">
+                        <input type="number" id="usePointsInput" min="0" value="0" placeholder="0">
+                        <span>P</span>
+                    </div>
+                </div>
+                <div class="summary-row">
+                    <span>ポイント割引:</span>
+                    <span id="pointsDiscount">-¥0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>合計:</span>
+                    <span id="cartTotal">¥0</span>
+                </div>
+                <div class="summary-row earn">
+                    <span>獲得予定ポイント:</span>
+                    <span id="earnPoints">0P</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-full" id="checkoutBtn">
+                <i class="fas fa-check"></i> 購入手続きへ
+            </button>
+        </div>
+    </div>
+
+    <!-- レシピ詳細モーダル -->
+    <div class="modal" id="recipeModal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" id="closeRecipeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="recipeDetails">
+                <!-- レシピ詳細はJavaScriptで動的に生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 生産者詳細モーダル -->
+    <div class="modal" id="producerModal">
+        <div class="modal-content modal-large">
+            <button class="modal-close" id="closeProducerModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="producerDetails">
+                <!-- 生産者詳細はJavaScriptで動的に生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>大分椎茸公式アプリ</h4>
+                    <p>大分県産椎茸の魅力を全国へ。伝統の原木栽培から生まれる、香り高い椎茸をお届けします。</p>
+                </div>
+                <div class="footer-section">
+                    <h4>リンク</h4>
+                    <ul>
+                        <li><a href="#recipes">レシピ</a></li>
+                        <li><a href="#shop">ショップ</a></li>
+                        <li><a href="#producers">生産者</a></li>
+                        <li><a href="#nutrition">栄養情報</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>お問い合わせ</h4>
+                    <p>Email: info@oita-shiitake.jp<br>Tel: 097-XXX-XXXX</p>
+                </div>
+                <div class="footer-section">
+                    <h4>SNS</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 大分椎茸公式アプリ. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
